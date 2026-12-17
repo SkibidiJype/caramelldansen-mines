@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mines Bomb</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3l11 6.5v13L16 29 5 22.5v-13z' fill='%232fe095'/%3E%3C/svg%3E">
+<script>
+  // The version tag makes edits to these files show up on a normal refresh.
+  const v = "?v=" + Date.now();
+  document.write(`<link rel="stylesheet" href="style.css${v}">`);
+</script>
+</head>
+<body>
+
+<!-- Artwork shared by the tiles and the HUD -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gemTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b6ffdf"/><stop offset="1" stop-color="#37e59c"/>
+    </linearGradient>
+    <linearGradient id="gemBase" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2fe095"/><stop offset="1" stop-color="#067a4b"/>
+    </linearGradient>
+    <radialGradient id="bombBody" cx=".34" cy=".28" r=".8">
+      <stop offset="0" stop-color="#8b94a6"/><stop offset=".28" stop-color="#434a59"/>
+      <stop offset=".7" stop-color="#1a1e27"/><stop offset="1" stop-color="#0a0c11"/>
+    </radialGradient>
+    <radialGradient id="sparkGlow">
+      <stop offset="0" stop-color="#fff6c2"/><stop offset=".35" stop-color="#ffc933"/>
+      <stop offset="1" stop-color="#ff6a00" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <symbol id="gem" viewBox="0 0 64 64">
+    <path d="M32 5 55 18.5v27L32 59 9 45.5v-27z" fill="url(#gemBase)"/>
+    <path d="M32 5 55 18.5 44 25 32 18 20 25 9 18.5z" fill="url(#gemTop)"/>
+    <path d="M9 18.5 20 25v14L9 45.5z" fill="#1fc583"/>
+    <path d="M55 18.5 44 25v14l11 6.5z" fill="#0c9a60"/>
+    <path d="M9 45.5 20 39l12 7 12-7 11 6.5L32 59z" fill="#05653f"/>
+    <path d="M32 18 44 25v14l-12 7-12-7V25z" fill="#4cf0ac"/>
+    <path d="M32 18 20 25v14z" fill="#d2ffea" opacity=".55"/>
+  </symbol>
+  <symbol id="bomb" viewBox="0 0 64 64">
+    <path d="M39 19c3-8 9-9 13-7" fill="none" stroke="#b08d5b" stroke-width="3" stroke-linecap="round"/>
+    <rect x="31" y="15" width="12" height="9" rx="2" transform="rotate(28 37 20)" fill="#59616f"/>
+    <circle cx="28" cy="38" r="20" fill="url(#bombBody)"/>
+    <path d="M14 33a15 15 0 0 1 9-9" fill="none" stroke="#dfe6f2" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+    <circle cx="53" cy="12" r="10.5" fill="url(#sparkGlow)"/>
+    <path d="M53 3l2 6 6-2-4 5 5 3-6 0L55 21l-2-5-5 3 2-6-5-2 6-1z" fill="#ffe45c"/>
+    <circle cx="53" cy="12" r="2.5" fill="#fff"/>
+  </symbol>
+</svg>
+
+<main id="game">
+  <p id="notice" role="alert" hidden></p>
+  <header class="hud">
+    <div class="stat"><svg><use href="#bomb"/></svg><b id="bombCount"></b><span>bombs</span></div>
+    <div class="stat"><svg><use href="#gem"/></svg><b id="gemCount"></b><span>gems left</span></div>
+    <div class="stat lose"><b id="loseOdds"></b><span>next tile loses</span></div>
+    <div class="stat win"><b id="winOdds"></b><span>clear the board</span></div>
+  </header>
+
+  <div class="board-wrap">
+    <div id="board" role="group" aria-label="Mines board"></div>
+    <div id="boom" aria-hidden="true">BOOM!</div>
+  </div>
+
+  <footer class="actions">
+    <p id="status" role="status"></p>
+    <div class="buttons">
+      <button id="cashOut" class="primary" hidden>Cash out</button>
+      <button id="reset">Reset</button>
+      <button id="sound">Sound on</button>
+    </div>
+  </footer>
+</main>
+
+<section id="dance" aria-label="Caramelldansen" tabindex="-1" hidden>
+  <canvas id="ascii"></canvas>
+</section>
+
+<script>
+  document.write(`<script src="ascii_player.js${v}"><\/script><script src="game.js${v}"><\/script>`);
+</script>
+</body>
+</html>

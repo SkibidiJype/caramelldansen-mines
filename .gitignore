@@ -1,0 +1,9 @@
+# Full song and video: not needed by the web game
+Caramella Girls*
+
+# Terminal version, kept local
+mines.py
+requirements.txt
+dance_clip_*.wav
+TERMINAL_GAME.md
+__pycache__/
