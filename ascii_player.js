@@ -14,6 +14,7 @@ const ASCII_FONT = "bold 100px Consolas, 'Cascadia Mono', 'Courier New', monospa
 const RAMP = " .'`^\",:;Il!i><~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
 
 const CLIP_FILE = "caramelldansen_clip.mp4";
+const MOBILE_FILE = "caramelldansen_clip_mobile.mp4";  // same clip, 7x smaller download
 const FULL_FILE = "Caramella Girls - Caramelldansen HD Version (Swedish Original).mp4";
 const WINDOW_START = 50;      // used only when playing the full video: 0:50 ...
 const WINDOW_END = 73;        // ... to 1:13
@@ -73,7 +74,9 @@ class AsciiPlayer {
     if (location.protocol === "file:") {
       throw new Error("The dance can't play because this page was opened directly. Close it, then double-click start_game.bat.");
     }
-    for (const name of [CLIP_FILE, FULL_FILE]) {
+    // Phones and tablets draw fewer characters, so the small clip looks the same there.
+    const isMobile = matchMedia("(pointer: coarse)").matches;
+    for (const name of [...(isMobile ? [MOBILE_FILE] : []), CLIP_FILE, FULL_FILE]) {
       // Loading the whole file up front means playback never buffers or lags.
       const response = await fetch(encodeURIComponent(name), { cache: "no-cache" }).catch(() => null);
       if (!response?.ok) continue;

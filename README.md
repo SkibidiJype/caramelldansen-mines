@@ -28,6 +28,9 @@ Change these, save, then refresh the page:
 | `ascii_player.js` | `CELL_FILL` | `0` is pure ASCII. `0.35` starts with the tint on. |
 | `ascii_player.js` | `DENSITY_GAMMA` | Lower is brighter in dark areas. |
 
+Phones load `caramelldansen_clip_mobile.mp4`, a smaller copy of the same clip, so the game starts
+faster. Computers load `caramelldansen_clip.mp4`.
+
 ## Credits
 
 Song and video: *Caramelldansen* by Caramella Girls (https://youtu.be/PDJLvF1dUek). They belong to
